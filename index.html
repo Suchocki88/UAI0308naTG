@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3.8 Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            flex-shrink: 0;
+        }
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 8px;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .nav-buttons a {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.85em;
+            transition: background 0.3s;
+        }
+        .nav-buttons a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+        }
+        h4 {
+            color: #555;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+        }
+        .critical-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .highlight-box {
+            background: #e8f4f8;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .script-box {
+            background: #f0f0f0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 2px solid #ccc;
+        }
+        .script-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        .timeline {
+            margin: 20px 0;
+        }
+        .timeline-item {
+            display: flex;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        .timeline-time {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 110px;
+            font-size: 0.9em;
+        }
+        .timeline-content {
+            flex: 1;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.95em;
+        }
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            font-size: 0.95em;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        ul, ol {
+            margin: 15px 0 15px 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .teacher-note {
+            background: #fff9e6;
+            border: 2px dashed #ffcc00;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #45a049;
+        }
+        @media print {
+            body {
+                overflow: visible;
+                height: auto;
+            }
+            .container {
+                height: auto;
+            }
+            .content {
+                overflow: visible;
+            }
+            .print-button {
+                display: none;
+            }
+            .nav-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Lesson 3.8: Building Simulations</h1>
+            <div class="subtitle">Teacher's Guide | Lab Day</div>
+            <div class="lesson-info">Chapter 3: Prompt Engineering</div>
+            <div class="nav-buttons">
+                <a href="#overview">📋 Overview</a>
+                <a href="#preparation">🔧 Preparation</a>
+                <a href="#lesson-flow">⏱️ Lesson Flow</a>
+                <a href="#facilitation">👨‍🏫 Facilitation</a>
+                <a href="#support">🆘 Student Support</a>
+                <a href="#challenges">🚧 Challenges</a>
+            </div>
+        </div>
+
+        <button class="print-button" onclick="window.print()">🖨️ Print Guide</button>
+
+        <div class="content">
+
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="section">
+                <h2>📋 Lesson Overview</h2>
+                
+                <div class="highlight-box">
+                    <h4>🎯 The Big Idea</h4>
+                    <p>Students experience AI as a collaborative problem-solving partner by building interactive simulations. They'll apply all their Chapter 3 skills—iteration, evaluation, context decisions, editorial judgment—while confronting the reality that technical work with AI involves significant troubleshooting, even on seemingly simple tasks.</p>
+                </div>
+
+                <h3>Key Learning Goals</h3>
+                <p>By the end of this lesson, students should:</p>
+                <ul>
+                    <li><strong>Experience</strong> the complete cycle of building something technical with AI assistance</li>
+                    <li><strong>Apply</strong> prompt engineering skills to debug and refine code</li>
+                    <li><strong>Develop</strong> persistence and problem-solving strategies when facing obstacles</li>
+                    <li><strong>Recognize</strong> that struggle is normal—even on "simple" things</li>
+                    <li><strong>Document</strong> their troubleshooting process and strategies</li>
+                    <li><strong>Appreciate</strong> the speed advantage of AI despite challenges</li>
+                </ul>
+
+                <h3>This Lesson in Context</h3>
+                <div class="success-box">
+                    <h4>✅ What Students Already Know:</h4>
+                    <ul>
+                        <li>Four basic prompt structures and iteration (Lesson 3.2)</li>
+                        <li>How context affects AI responses (Lesson 3.3)</li>
+                        <li>Editorial judgment and evaluation criteria (Lessons 3.4-3.5)</li>
+                        <li>Applying skills to creative projects (Lesson 3.6)</li>
+                        <li>Critical awareness of RLHF labor realities (Lesson 3.7)</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>🔮 What This Lesson Prepares Students For:</h4>
+                    <ul>
+                        <li><strong>Tomorrow (Lesson 3.9):</strong> Synthesis discussion of all Chapter 3 learning</li>
+                        <li><strong>Future chapters:</strong> Confidence working with AI on technical challenges</li>
+                        <li><strong>Real world:</strong> Understanding that AI collaboration requires persistence and problem-solving</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PREPARATION SECTION -->
+            <section id="preparation" class="section">
+                <h2>🔧 Preparation</h2>
+
+                <div class="critical-box">
+                    <h4>⚠️ CRITICAL: Prep Students in Previous Class</h4>
+                    <p><strong>At the end of Lesson 3.7</strong> (or whenever the class before 3.8 occurs), give students this homework:</p>
+                    <p><strong>"Tomorrow we're building simulations with AI. Tonight, think about what simulation you'd like to create. Look at Section B in tomorrow's lesson for ideas. Come to class with at least one idea in mind—something from science, math, your interests, or a concept you want to visualize."</strong></p>
+                    <p><strong>Why this matters:</strong> Students who arrive with an idea can dive into building immediately. Those without an idea will spend 10-15 minutes just deciding what to make, reducing productive work time significantly.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>💡 A Note on AI Model Choice for This Lab</h4>
+                    <p>This lab is one of the few in the curriculum where AI model choice meaningfully affects student experience. <strong>Claude is strongly recommended for this lesson</strong> because of its Artifacts feature, which lets students paste HTML/CSS/JavaScript code directly into a panel and see it render immediately within the same conversation. The iteration cycle (prompt → see result → refine) becomes a single fluid loop instead of a copy-paste-save-open-refresh dance.</p>
+                    <p>If students are using ChatGPT or Gemini, they can still complete the lab successfully, but their workflow will involve saving code as an .html file and opening it in a browser, or pasting it into an online code playground (CodePen, JSFiddle, or similar). Plan for slightly slower iteration cycles in this case, and consider mentioning the alternative testing options at the start of class.</p>
+                    <p>Consistency within a class still matters—if your class has standardized on a non-Claude model, stick with it. But for this specific lab, the Artifacts advantage is real and worth flagging if you have flexibility in your tool choice.</p>
+                </div>
+
+                <h3>Before Class</h3>
+                <ul>
+                    <li><strong>Review the example simulations</strong> so you can reference them when helping students</li>
+                    <li><strong>Test AI access</strong> to ensure students can generate and test code, and confirm the testing path your class will use (Claude Artifacts, browser-opened .html files, or an online code playground)</li>
+                    <li><strong>Prepare for varied outcomes:</strong> Some students will create working simulations quickly; others will struggle significantly</li>
+                    <li><strong>Set realistic expectations for yourself:</strong> Not every student will have a polished product by end of class—and that's okay</li>
+                </ul>
+
+                <h3>Materials Needed</h3>
+                <ul>
+                    <li>Student access to the class's AI model (Claude strongly recommended for this lab; ChatGPT or Gemini workable with adjusted testing workflow)</li>
+                    <li>A way to test the generated code: Claude Artifacts panel, or a local file + browser, or an online code playground (CodePen, JSFiddle, etc.)</li>
+                    <li>Student field journals</li>
+                    <li>Timer for managing work time</li>
+                    <li>Whiteboard/chart paper for capturing discussion themes (optional)</li>
+                </ul>
+
+                <div class="teacher-note">
+                    <h4>🎯 Your Role Today</h4>
+                    <p>You're a troubleshooting consultant, not a coding instructor. Students will get stuck—your job is to:</p>
+                    <ul>
+                        <li>Help them articulate problems clearly to AI</li>
+                        <li>Suggest iteration strategies when they're spinning</li>
+                        <li>Validate that struggle is normal and expected</li>
+                        <li>Keep them from giving up too soon</li>
+                        <li>Celebrate small wins and working features</li>
+                    </ul>
+                    <p><strong>You don't need to fix their code.</strong> Help them learn to work through problems with AI.</p>
+                </div>
+            </section>
+
+            <!-- LESSON FLOW SECTION -->
+            <section id="lesson-flow" class="section">
+                <h2>⏱️ Lesson Flow &amp; Timeline</h2>
+
+                <div class="timeline">
+                    <h3>Suggested 50-Minute Structure</h3>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00-0:08<br>(8 min)</div>
+                        <div class="timeline-content">
+                            <strong>Opening &amp; Framing</strong><br>
+                            Set expectations about struggle, review process, answer questions about simulation ideas, confirm testing workflow (Artifacts or alternative)
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:08-0:35<br>(27 min)</div>
+                        <div class="timeline-content">
+                            <strong>Independent Building Time</strong><br>
+                            Students work on simulations with their AI model; teacher circulates and provides targeted support
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:35-0:43<br>(8 min)</div>
+                        <div class="timeline-content">
+                            <strong>Closing Discussion</strong><br>
+                            Students share obstacles encountered and strategies tried
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:43-0:50<br>(7 min)</div>
+                        <div class="timeline-content">
+                            <strong>Field Journal Reflection</strong><br>
+                            Students document their building and troubleshooting experience
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Timing Reality Check</h4>
+                    <p>27 minutes of building time isn't much. Students will accomplish varying amounts:</p>
+                    <ul>
+                        <li>Some will have working simulations with multiple features</li>
+                        <li>Some will have basic functionality working</li>
+                        <li>Some will still be debugging their first version</li>
+                    </ul>
+                    <p><strong>All of these outcomes are acceptable.</strong> The learning is in the process, not the polish of the final product.</p>
+                    <p>Note: If your class is using a non-Claude AI model, expect slightly slower iteration cycles due to the copy-paste-test workflow. Adjust your time-check expectations accordingly—a "simple working version" may be a more appropriate target than a multi-feature simulation.</p>
+                </div>
+            </section>
+
+            <!-- FACILITATION SECTION -->
+            <section id="facilitation" class="section">
+                <h2>👨‍🏫 Detailed Facilitation Guide</h2>
+
+                <h3>Opening: Framing the Lab (8 minutes)</h3>
+
+                <div class="script-box">
+                    <div class="script-label">Suggested Opening Script</div>
+                    <p>"Welcome to today's lab. You're going to build simulations with AI—interactive tools that help people understand concepts, visualize data, or explore systems."</p>
+                    
+                    <p>"Before you start, I need to set realistic expectations. This will be challenging. You WILL encounter obstacles—sometimes on things that seem simple. Code that almost works. Features that take multiple iterations to get right. Bugs that are hard to explain."</p>
+                    
+                    <p>"<strong>This is completely normal. This is expected. This is part of the learning.</strong>"</p>
+                    
+                    <p>"The three example simulations you'll see took about 8 hours each to perfect. Not 8 hours to create from nothing—8 hours to iterate, debug, refine, and polish through many cycles with AI. You have 27 minutes of building time today."</p>
+                    
+                    <p>"So what's realistic? Getting something basic working. Experiencing the debugging process. Learning troubleshooting strategies. Understanding what it feels like to collaborate with AI on technical problems."</p>
+                    
+                    <p>"Success today is NOT having a polished simulation. Success is engaging with the problem-solving process, persisting through obstacles, and documenting what you learn."</p>
+                    
+                    <p>[If using Claude]: "When you get code from Claude, paste it into an Artifact to see it run. You'll see the result right next to the conversation, which makes iterating much faster."</p>
+                    
+                    <p>[If using ChatGPT or Gemini]: "When you get code from your AI, you'll need to test it by [your class's chosen method—saving as a .html file, using CodePen, etc.]. The iteration cycle is a little slower, so plan to be more deliberate with each prompt."</p>
+                    
+                    <p>"Questions about the process before we start?"</p>
+                </div>
+
+                <div class="teacher-note">
+                    <h4>Handle Quick Questions:</h4>
+                    <ul>
+                        <li><strong>"What if mine doesn't work?":</strong> "That's valuable learning. Document what you tried and what happened."</li>
+                        <li><strong>"Can I work with a partner?":</strong> "Today is individual work, but you can share strategies during the discussion."</li>
+                        <li><strong>"How complex should it be?":</strong> "Start simple. Get basic functionality working first."</li>
+                        <li><strong>"What if I finish early?":</strong> "Iterate to improve it, or start a second simulation."</li>
+                    </ul>
+                </div>
+
+                <h3>Independent Building Time (27 minutes)</h3>
+
+                <h4>What Students Are Doing:</h4>
+                <ul>
+                    <li>Finalizing their simulation idea (hopefully brief if they thought ahead)</li>
+                    <li>Prompting the AI to generate initial code</li>
+                    <li>Testing the simulation (in an Artifact, in a browser, or in an online playground)</li>
+                    <li>Iterating to add features or fix bugs</li>
+                    <li>Troubleshooting when things don't work</li>
+                    <li>Documenting their process</li>
+                </ul>
+
+                <h4>What You're Doing:</h4>
+                
+                <div class="highlight-box">
+                    <p><strong>Circulate strategically:</strong></p>
+                    <ul>
+                        <li>Spend first 10 minutes observing, not intervening</li>
+                        <li>Watch for students who seem completely stuck (not just struggling productively)</li>
+                        <li>Note common problems you're seeing</li>
+                        <li>Identify students who solve problems well (for discussion later)</li>
+                    </ul>
+                </div>
+
+                <h4>Observation Guide:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>What You See</th>
+                            <th>What It Means</th>
+                            <th>Your Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Student rapidly iterating: prompt → test → prompt</td>
+                            <td>Productive struggle; they know what they want</td>
+                            <td>No intervention needed; positive check-in if passing by</td>
+                        </tr>
+                        <tr>
+                            <td>Student reading code carefully, making notes</td>
+                            <td>Trying to understand what's happening</td>
+                            <td>No intervention needed</td>
+                        </tr>
+                        <tr>
+                            <td>Student staring at screen, not typing for 5+ minutes</td>
+                            <td>Stuck or unsure how to proceed</td>
+                            <td>Check in: "What are you working on? Where are you stuck?"</td>
+                        </tr>
+                        <tr>
+                            <td>Student making identical prompts repeatedly</td>
+                            <td>Not recognizing AI is giving same output</td>
+                            <td>Suggest: "Try explaining the problem differently"</td>
+                        </tr>
+                        <tr>
+                            <td>Frustrated body language, visible agitation</td>
+                            <td>Normal frustration or approaching giving up</td>
+                            <td>Validate: "This is hard. What's the specific problem?"</td>
+                        </tr>
+                        <tr>
+                            <td>Student off-task (other tabs, checking phone)</td>
+                            <td>Avoidance or genuine completion</td>
+                            <td>Check in: "How's it going? Show me what you have"</td>
+                        </tr>
+                        <tr>
+                            <td>Student generating code but never testing it</td>
+                            <td>Skipping the test step in the iteration cycle</td>
+                            <td>Prompt: "Have you actually run this version? Test it before prompting again."</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Time Checks:</h4>
+                <ul>
+                    <li><strong>At 15 minutes remaining:</strong> "About 15 minutes left. If you're still debugging, that's fine—just document what you're working on."</li>
+                    <li><strong>At 5 minutes remaining:</strong> "Last 5 minutes of building time. Start finding a stopping point and make sure you've documented your process."</li>
+                    <li><strong>At time:</strong> "Building time is done. Save your HTML code somewhere durable so you can keep working later if you want. We'll discuss next."</li>
+                </ul>
+
+                <h3>Closing Discussion (8 minutes)</h3>
+
+                <div class="script-box">
+                    <div class="script-label">Transition to Discussion</div>
+                    <p>"Alright, let's talk about what you experienced. This is informal—just raise your hand if you want to share an obstacle you hit and how you dealt with it."</p>
+                    
+                    <p>"Everyone encountered challenges today. That's the point. Let's learn from each other's troubleshooting strategies."</p>
+                </div>
+
+                <h4>Facilitating the Discussion:</h4>
+                
+                <div class="highlight-box">
+                    <p><strong>Call on students strategically:</strong></p>
+                    <ul>
+                        <li>Start with someone you saw solve a problem effectively</li>
+                        <li>Include students who struggled—failure is valuable learning</li>
+                        <li>Draw out specific details: "What exactly happened? What did you try?"</li>
+                        <li>Connect strategies: "That's similar to what [name] did earlier..."</li>
+                    </ul>
+                </div>
+
+                <p><strong>Good discussion prompts:</strong></p>
+                <ul>
+                    <li>"What obstacle did you run into?"</li>
+                    <li>"How did you try to solve it?"</li>
+                    <li>"What worked? What didn't?"</li>
+                    <li>"How did you explain the problem to your AI?"</li>
+                    <li>"Did anyone else hit a similar problem?"</li>
+                </ul>
+
+                <p><strong>What you're listening for:</strong></p>
+                <ul>
+                    <li>Evidence of iteration strategies</li>
+                    <li>Clear problem articulation</li>
+                    <li>Persistence despite frustration</li>
+                    <li>Learning from failed attempts</li>
+                    <li>Recognition that "simple" things can be hard</li>
+                </ul>
+
+                <div class="teacher-note">
+                    <h4>If Discussion Stalls:</h4>
+                    <p>Share something you observed: "I noticed several people struggling with [X]. Did anyone figure out a strategy for that?"</p>
+                    <p>Or: "I saw someone do something clever—[student name], can you share how you solved [X]?"</p>
+                </div>
+
+                <h3>Field Journal Reflection (7 minutes)</h3>
+
+                <div class="script-box">
+                    <div class="script-label">Transition to Reflection</div>
+                    <p>"For the last few minutes, reflect in your field journals. Use the prompts in Section F of your lesson guide. Focus on what you learned about the PROCESS—how you problem-solved, what strategies worked, how it felt to troubleshoot with AI."</p>
+                    
+                    <p>"This reflection is important for tomorrow's synthesis discussion. Write honestly about struggles and be specific about strategies."</p>
+                </div>
+
+                <p><strong>During reflection time:</strong> Students write silently. Some will write more than others—both are fine. The goal is thoughtful consideration.</p>
+
+                <p><strong>At 2 minutes remaining:</strong> "Two minutes left. Make sure you've addressed at least 3-4 of the reflection prompts."</p>
+            </section>
+
+            <!-- STUDENT SUPPORT SECTION -->
+            <section id="support" class="section">
+                <h2>🆘 Supporting Students During Building</h2>
+
+                <h3>Common Struggles &amp; How to Help</h3>
+
+                <h4>Struggle 1: "I don't know what to build"</h4>
+                <p><strong>If they didn't think ahead:</strong></p>
+                <ul>
+                    <li>"Look at Section B in the lesson guide—pick something from the examples that interests you"</li>
+                    <li>"What's a concept from another class you've found confusing? Could you visualize it?"</li>
+                    <li>"Start simple—a comparison or calculator. Don't overthink it."</li>
+                </ul>
+
+                <h4>Struggle 2: "It's not working and I don't know why"</h4>
+                <p><strong>Help them diagnose:</strong></p>
+                <ul>
+                    <li>"Show me what you expected to happen vs. what actually happened"</li>
+                    <li>"What part IS working? What part isn't?"</li>
+                    <li>"Can you explain to your AI exactly what's wrong in that specific description?"</li>
+                </ul>
+
+                <h4>Struggle 3: "I've tried the same thing 5 times and it's not changing"</h4>
+                <p><strong>Suggest new approach:</strong></p>
+                <ul>
+                    <li>"AI is giving you the same output because your prompt is similar. Try explaining the problem completely differently"</li>
+                    <li>"Instead of asking it to fix the bug, describe what you want the final result to do"</li>
+                    <li>"Sometimes starting fresh is faster. Open a new conversation and ask for the whole thing rebuilt with all features"</li>
+                </ul>
+
+                <h4>Struggle 4: "It worked, then I added something and now nothing works"</h4>
+                <p><strong>Common problem—help them recover:</strong></p>
+                <ul>
+                    <li>"Go back to the version that worked. Add features one at a time, testing after each"</li>
+                    <li>"Ask the AI to rebuild with the working features PLUS the new thing you want, all at once"</li>
+                    <li>"This is why we test incrementally—so we know what broke it"</li>
+                </ul>
+
+                <h4>Struggle 5: "This is too hard / I want to give up"</h4>
+                <p><strong>Validate and redirect:</strong></p>
+                <ul>
+                    <li>"It IS hard. Building with AI involves real problem-solving. That's the learning."</li>
+                    <li>"What's one small thing you could get working? Not the whole vision—just one piece?"</li>
+                    <li>"Even a partial simulation with good documentation of your troubleshooting is success"</li>
+                </ul>
+
+                <h4>Struggle 6: "Mine works perfectly—what now?"</h4>
+                <p><strong>Extend the challenge:</strong></p>
+                <ul>
+                    <li>"Add a new feature that makes it more interesting"</li>
+                    <li>"Improve the visual design"</li>
+                    <li>"Make it more interactive—what else could users control?"</li>
+                    <li>"Start a second, more complex simulation"</li>
+                    <li>"Help a classmate troubleshoot (if they want help)"</li>
+                </ul>
+
+                <h4>Struggle 7: "I keep losing my working version"</h4>
+                <p><strong>Workflow problem—coach the save habit:</strong></p>
+                <ul>
+                    <li>"As soon as something works, copy the code into a separate file or document. Don't rely on the AI conversation as your save location."</li>
+                    <li>"If you're using Claude Artifacts, the latest version is preserved—but copy it out anyway as a backup."</li>
+                    <li>"Treat each working version as a checkpoint. You can always go back to it."</li>
+                </ul>
+
+                <div class="warning-box">
+                    <h4>⚠️ What NOT to Do</h4>
+                    <ul>
+                        <li><strong>Don't fix their code yourself</strong> (even if you could)—they need to learn to work with AI</li>
+                        <li><strong>Don't minimize the struggle</strong> ("it's not that hard")—validate that it IS challenging</li>
+                        <li><strong>Don't let them spiral</strong> (trying the exact same thing 10 times)—suggest new strategies</li>
+                        <li><strong>Don't expect perfection</strong>—process over product today</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- CHALLENGES SECTION -->
+            <section id="challenges" class="section">
+                <h2>🚧 Anticipated Challenges &amp; Solutions</h2>
+
+                <h3>Challenge 1: Wide Variance in Progress</h3>
+                <p><strong>Reality:</strong> Some students will have working simulations in 10 minutes. Others will struggle for the entire period.</p>
+                
+                <p><strong>Your response:</strong></p>
+                <ul>
+                    <li>This is normal and expected—don't try to "fix" the variance</li>
+                    <li>Fast finishers can extend/improve or help others</li>
+                    <li>Slow progress is fine if student is engaged and learning</li>
+                    <li>Tomorrow's discussion can accommodate different experiences</li>
+                </ul>
+
+                <h3>Challenge 2: Technical Issues</h3>
+                <p><strong>If the AI isn't responding or code won't run:</strong></p>
+                <ul>
+                    <li>Have students document what they TRIED to build and their troubleshooting process</li>
+                    <li>Use the field journal as primary work product if simulations don't generate</li>
+                    <li>Technical failures are still learning—how do you respond when tools don't work?</li>
+                    <li>If a student's specific AI model is having problems but a different one is available, that's a fine fallback for the day—the lesson doesn't depend on which AI model is used</li>
+                </ul>
+
+                <h3>Challenge 3: Students Avoid Struggle</h3>
+                <p><strong>Some students will disengage rather than persist:</strong></p>
+                <ul>
+                    <li>Check in early: "What's making this feel impossible right now?"</li>
+                    <li>Break it down: "Forget the whole thing. What's ONE thing you could get working?"</li>
+                    <li>Lower the bar: "A simple working version is better than a complex broken one"</li>
+                    <li>Reframe: "Struggling IS the work today. Document what you're learning from it"</li>
+                </ul>
+
+                <h3>Challenge 4: Unrealistic Expectations</h3>
+                <p><strong>Students want to build complex, polished simulations in 27 minutes:</strong></p>
+                <ul>
+                    <li>Remind them: The examples took 8 hours each to perfect</li>
+                    <li>Redirect: "Get the core functionality working first. Pretty comes later"</li>
+                    <li>Validate: "Your vision is ambitious. Let's get version 1.0 working today"</li>
+                </ul>
+
+                <h3>Challenge 5: Discussion Has Little Participation</h3>
+                <p><strong>If students are reluctant to share obstacles:</strong></p>
+                <ul>
+                    <li>Start with something you observed: "I saw several people struggle with [X]..."</li>
+                    <li>Call on specific students you saw solve problems: "[Name], can you share how you...?"</li>
+                    <li>Share your own experience: "When I was testing the examples, I hit this problem..."</li>
+                    <li>Reframe: "Failure is more interesting than success—what DIDN'T work?"</li>
+                </ul>
+
+                <h3>Challenge 6: Not Enough Time</h3>
+                <p><strong>27 minutes feels short (because it is):</strong></p>
+                <ul>
+                    <li>Students can continue outside class if interested—as long as they save their HTML code, it's a great starting point for a future session</li>
+                    <li>Emphasize: Today is about EXPERIENCING the process, not completing a project</li>
+                    <li>Remind: The struggle and troubleshooting ARE the learning objectives</li>
+                </ul>
+
+                <h3>Challenge 7: Cross-Class Variance Due to AI Model</h3>
+                <p><strong>If different sections of the class use different AI models:</strong></p>
+                <ul>
+                    <li>Students using Claude with Artifacts will likely iterate more in 27 minutes than students using copy-paste workflows on other platforms</li>
+                    <li>This isn't a fairness problem—it's a real-world reality about tool choice</li>
+                    <li>Adjust expectations per section if needed; the pedagogical goal (experiencing iteration and troubleshooting) is achieved either way</li>
+                    <li>Use this as a teachable moment about how tool selection affects workflow speed in any technical work</li>
+                </ul>
+            </section>
+
+            <!-- FINAL NOTES SECTION -->
+            <section id="final-notes" class="section">
+                <h2>💭 Final Notes for Teachers</h2>
+
+                <div class="success-box">
+                    <h4>What Success Looks Like Today</h4>
+                    <p>Successful Lesson 3.8 means:</p>
+                    <ul>
+                        <li>Students engaged with building process (even if results are imperfect)</li>
+                        <li>Students experienced debugging and iteration with AI</li>
+                        <li>Students recognized that struggle is normal</li>
+                        <li>Students documented their troubleshooting strategies</li>
+                        <li>Discussion surfaced valuable problem-solving approaches</li>
+                        <li>Students left understanding they created something faster than would have been possible without AI</li>
+                    </ul>
+                    <p><strong>NOT:</strong> Every student has a polished, working simulation</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Preparing for Tomorrow (Lesson 3.9)</h4>
+                    <p>Tomorrow's synthesis discussion will ask students to reflect on their entire Chapter 3 journey. As you observe today, note:</p>
+                    <ul>
+                        <li>Students who demonstrated strong iteration strategies</li>
+                        <li>Examples of effective problem-solving with AI</li>
+                        <li>Interesting struggles that led to insights</li>
+                        <li>Connections between today's work and earlier lessons</li>
+                    </ul>
+                    <p>These observations will help you facilitate tomorrow's discussion.</p>
+                </div>
+
+                <div class="teacher-note">
+                    <h4>Take Care of Yourself</h4>
+                    <p>This can be a frustrating lesson to teach. You'll see students struggle, want to jump in and fix things, feel the time pressure. Remember:</p>
+                    <ul>
+                        <li>Productive struggle is valuable learning</li>
+                        <li>You don't need to fix every problem</li>
+                        <li>Imperfect outcomes are expected and acceptable</li>
+                        <li>Tomorrow's discussion will help students process today's challenges</li>
+                    </ul>
+                    <p>Trust the process. Your job is to support, not to ensure everyone succeeds perfectly.</p>
+                </div>
+
+                <div class="critical-box">
+                    <h4>Key Takeaway</h4>
+                    <p>The lesson title includes "AI as Problem-Solving Partner"—emphasis on PARTNER. Students are learning that AI collaboration isn't magic; it's iterative, sometimes frustrating work that requires clear communication, persistence, and problem-solving skills.</p>
+                    <p>That's exactly what they need to understand.</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</body>
+</html>
